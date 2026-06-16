@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>玄枢命盘</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <main class="shell">
+      <section class="hero">
+        <div class="brand">
+          <span class="sigil">✦</span>
+          <div>
+            <p>玄枢命盘</p>
+            <span>多时辰推演系统</span>
+          </div>
+        </div>
+        <div class="moon" aria-hidden="true">
+          <span></span>
+        </div>
+      </section>
+
+      <section class="panel input-panel" aria-label="命盘输入">
+        <div class="field-grid">
+          <label>
+            <span>姓名/代号</span>
+            <input id="name" autocomplete="name" placeholder="例如：阿月" />
+          </label>
+          <label>
+            <span>出生日期</span>
+            <input id="birthDate" type="date" />
+          </label>
+          <label>
+            <span>出生地</span>
+            <input id="place" autocomplete="address-level2" placeholder="例如：杭州" />
+          </label>
+          <label>
+            <span>性别倾向</span>
+            <select id="gender">
+              <option value="neutral">不设限</option>
+              <option value="yin">阴性能量</option>
+              <option value="yang">阳性能量</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="time-card">
+          <div class="time-head">
+            <div>
+              <p>出生时间</p>
+              <span id="timeModeText">精确到小时</span>
+            </div>
+            <div class="segmented" role="tablist" aria-label="出生时间模式">
+              <button class="active" data-mode="exact" type="button">准</button>
+              <button data-mode="range" type="button">约</button>
+              <button data-mode="unknown" type="button">未知</button>
+            </div>
+          </div>
+
+          <div class="time-mode active" data-panel="exact">
+            <label>
+              <span>具体时间</span>
+              <input id="birthTime" type="time" value="08:30" />
+            </label>
+          </div>
+
+          <div class="time-mode" data-panel="range">
+            <label>
+              <span>大概时辰</span>
+              <select id="timeRange"></select>
+            </label>
+          </div>
+
+          <div class="time-mode" data-panel="unknown">
+            <div class="oracle-questions">
+              <label class="checkline">
+                <input type="checkbox" value="early" />
+                <span>小时候常被说早熟、想得多</span>
+              </label>
+              <label class="checkline">
+                <input type="checkbox" value="public" />
+                <span>在人群中容易被看见或被期待</span>
+              </label>
+              <label class="checkline">
+                <input type="checkbox" value="late" />
+                <span>越到夜晚越清醒，灵感更密</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button id="castBtn" class="cast-btn" type="button">
+          <span class="btn-icon">☉</span>
+          <span>起盘</span>
+        </button>
+      </section>
+
+      <section id="result" class="result hidden" aria-live="polite">
+        <div class="destiny-card">
+          <div class="ring-wrap">
+            <div class="astro-ring">
+              <span></span><span></span><span></span><span></span>
+              <strong id="coreGlyph">离</strong>
+            </div>
+          </div>
+          <div class="reading-head">
+            <p id="readingName">未命名</p>
+            <h1 id="mainTitle">星盘未启</h1>
+            <div class="confidence">
+              <span id="confidenceLabel">置信度</span>
+              <meter id="confidenceMeter" min="0" max="100" value="0"></meter>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <span>主气</span>
+            <h2 id="elementTitle">-</h2>
+            <p id="elementText">-</p>
+          </article>
+          <article class="card">
+            <span>命势</span>
+            <h2 id="patternTitle">-</h2>
+            <p id="patternText">-</p>
+          </article>
+          <article class="card">
+            <span>近三月</span>
+            <h2 id="seasonTitle">-</h2>
+            <p id="seasonText">-</p>
+          </article>
+        </div>
+
+        <section class="panel matrix-panel">
+          <div class="section-head">
+            <p>十二时辰敏感度</p>
+            <span id="matrixHint">精确盘</span>
+          </div>
+          <div id="hourMatrix" class="hour-matrix"></div>
+        </section>
+
+        <section class="panel advice-panel">
+          <div class="section-head">
+            <p>解法</p>
+            <span id="unknownSolution">已定时辰</span>
+          </div>
+          <ul id="adviceList"></ul>
+        </section>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
